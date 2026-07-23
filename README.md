@@ -1,2 +1,2 @@
-# Sage-AirQuality-CV
+# SageAir-Intelligence
 Air Quality using Computer Vision
