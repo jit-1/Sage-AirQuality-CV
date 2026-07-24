@@ -216,3 +216,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Misc
+!outputs/.gitkeep
+.DS_Store

@@ -1,0 +1,51 @@
+data:
+  manifest: data/manifest.csv
+  image_root: data
+  image_column: image_path
+  timestamp_column: timestamp
+  group_column: camera_id
+  label_column: AQI
+  label_mode: aqi_class
+  healthy_max: 2
+  unhealthy_min: 4
+  transition_policy: drop
+  test_size: 0.20
+  val_size: 0.20
+  tabular_features:
+    - Temperature
+    - Humidity
+    - feels_like
+    - temp_min
+    - temp_max
+    - pressure
+    - wind_speed
+    - wind_deg
+    - rain
+    - clouds_all
+    - weather
+    - hour
+    - timecluster
+    - month
+    - season
+    - dayofweek
+
+model:
+  type: fusion
+  image_backbone: resnet18
+  image_size: 224
+  pretrained: true
+  freeze_backbone: false
+  tabular_hidden: 64
+  fusion_hidden: 128
+  dropout: 0.25
+
+training:
+  output_dir: outputs/sageair_fusion_resnet18
+  seed: 42
+  epochs: 25
+  batch_size: 32
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  early_stopping_patience: 5
+  target_unhealthy_recall: 0.90
+  num_workers: 4
